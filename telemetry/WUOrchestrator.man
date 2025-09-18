@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<instrumentationManifest xmlns="http://schemas.microsoft.com/win/2004/08/events" xmlns:win="http://manifests.microsoft.com/win/2004/08/windows/events" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <instrumentation xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:win="http://manifests.microsoft.com/win/2004/08/windows/events">
+    <events xmlns="http://schemas.microsoft.com/win/2004/08/events">
+      <provider name="WUOrchestrator" guid="{A4B3C2D1-E5F6-7890-ABCD-EF1234567890}" symbol="WUORCHESTRATOR_PROVIDER" resourceFileName="%ProgramFiles%\WUOrchestrator\WUOrchestratorService.exe" messageFileName="%ProgramFiles%\WUOrchestrator\WUOrchestratorService.exe">
+        <channels>
+          <channel name="WUOrchestrator/Operational" chid="Operational" symbol="WUORCHESTRATOR_CHANNEL_OPERATIONAL" type="Operational" enabled="true" />
+          <channel name="WUOrchestrator/Admin" chid="Admin" symbol="WUORCHESTRATOR_CHANNEL_ADMIN" type="Admin" enabled="true" />
+          <channel name="WUOrchestrator/Debug" chid="Debug" symbol="WUORCHESTRATOR_CHANNEL_DEBUG" type="Debug" enabled="false" />
+          <channel name="WUOrchestrator/Analytic" chid="Analytic" symbol="WUORCHESTRATOR_CHANNEL_ANALYTIC" type="Analytic" isolation="Application" enabled="false" />
+        </channels>
+        <keywords>
+          <keyword name="Service" mask="0x1" symbol="WUORCHESTRATOR_KEYWORD_SERVICE" />
+          <keyword name="Manifest" mask="0x2" symbol="WUORCHESTRATOR_KEYWORD_MANIFEST" />
+          <keyword name="Update" mask="0x4" symbol="WUORCHESTRATOR_KEYWORD_UPDATE" />
+          <keyword name="Security" mask="0x8" symbol="WUORCHESTRATOR_KEYWORD_SECURITY" />
+          <keyword name="Performance" mask="0x10" symbol="WUORCHESTRATOR_KEYWORD_PERFORMANCE" />
+          <keyword name="Error" mask="0x20" symbol="WUORCHESTRATOR_KEYWORD_ERROR" />
+          <keyword name="Ring" mask="0x40" symbol="WUORCHESTRATOR_KEYWORD_RING" />
+        </keywords>
+        <tasks>
+          <task name="ServiceStart" value="1" symbol="WUORCHESTRATOR_TASK_SERVICE_START" />
+          <task name="ServiceStop" value="2" symbol="WUORCHESTRATOR_TASK_SERVICE_STOP" />
+          <task name="ManifestDownload" value="3" symbol="WUORCHESTRATOR_TASK_MANIFEST_DOWNLOAD" />
+          <task name="ManifestValidation" value="4" symbol="WUORCHESTRATOR_TASK_MANIFEST_VALIDATION" />
+          <task name="UpdateInstallation" value="5" symbol="WUORCHESTRATOR_TASK_UPDATE_INSTALLATION" />
+          <task name="UpdateRollback" value="6" symbol="WUORCHESTRATOR_TASK_UPDATE_ROLLBACK" />
+          <task name="RingSwitch" value="7" symbol="WUORCHESTRATOR_TASK_RING_SWITCH" />
+          <task name="ErrorHandling" value="8" symbol="WUORCHESTRATOR_TASK_ERROR_HANDLING" />
+        </tasks>
+        <opcodes>
+          <opcode name="Start" value="1" symbol="WUORCHESTRATOR_OPCODE_START" />
+          <opcode name="Stop" value="2" symbol="WUORCHESTRATOR_OPCODE_STOP" />
+          <opcode name="Success" value="3" symbol="WUORCHESTRATOR_OPCODE_SUCCESS" />
+          <opcode name="Failure" value="4" symbol="WUORCHESTRATOR_OPCODE_FAILURE" />
+          <opcode name="Retry" value="5" symbol="WUORCHESTRATOR_OPCODE_RETRY" />
+        </opcodes>
+        <levels>
+          <level name="Critical" value="1" symbol="WUORCHESTRATOR_LEVEL_CRITICAL" />
+          <level name="Error" value="2" symbol="WUORCHESTRATOR_LEVEL_ERROR" />
+          <level name="Warning" value="3" symbol="WUORCHESTRATOR_LEVEL_WARNING" />
+          <level name="Information" value="4" symbol="WUORCHESTRATOR_LEVEL_INFORMATION" />
+          <level name="Verbose" value="5" symbol="WUORCHESTRATOR_LEVEL_VERBOSE" />
+        </levels>
+        <events>
+          <event symbol="WUORCHESTRATOR_SERVICE_START" value="1001" version="1" level="Information" task="ServiceStart" opcode="Start" channel="Operational" keywords="Service" message="$(string.event.1001.message)" />
+          <event symbol="WUORCHESTRATOR_SERVICE_STOP" value="1002" version="1" level="Information" task="ServiceStop" opcode="Stop" channel="Operational" keywords="Service" message="$(string.event.1002.message)" />
+          <event symbol="WUORCHESTRATOR_MANIFEST_DOWNLOAD_START" value="2001" version="1" level="Information" task="ManifestDownload" opcode="Start" channel="Operational" keywords="Manifest" message="$(string.event.2001.message)" />
+          <event symbol="WUORCHESTRATOR_MANIFEST_DOWNLOAD_SUCCESS" value="2002" version="1" level="Information" task="ManifestDownload" opcode="Success" channel="Operational" keywords="Manifest" message="$(string.event.2002.message)" />
+          <event symbol="WUORCHESTRATOR_MANIFEST_DOWNLOAD_FAILURE" value="2003" version="1" level="Error" task="ManifestDownload" opcode="Failure" channel="Operational" keywords="Manifest Error" message="$(string.event.2003.message)" />
+          <event symbol="WUORCHESTRATOR_MANIFEST_VALIDATION_START" value="2101" version="1" level="Information" task="ManifestValidation" opcode="Start" channel="Operational" keywords="Manifest Security" message="$(string.event.2101.message)" />
+          <event symbol="WUORCHESTRATOR_MANIFEST_VALIDATION_SUCCESS" value="2102" version="1" level="Information" task="ManifestValidation" opcode="Success" channel="Operational" keywords="Manifest Security" message="$(string.event.2102.message)" />
+          <event symbol="WUORCHESTRATOR_MANIFEST_VALIDATION_FAILURE" value="2103" version="1" level="Error" task="ManifestValidation" opcode="Failure" channel="Operational" keywords="Manifest Security Error" message="$(string.event.2103.message)" />
+          <event symbol="WUORCHESTRATOR_UPDATE_INSTALLATION_START" value="3001" version="1" level="Information" task="UpdateInstallation" opcode="Start" channel="Operational" keywords="Update" message="$(string.event.3001.message)" />
+          <event symbol="WUORCHESTRATOR_UPDATE_INSTALLATION_SUCCESS" value="3002" version="1" level="Information" task="UpdateInstallation" opcode="Success" channel="Operational" keywords="Update" message="$(string.event.3002.message)" />
+          <event symbol="WUORCHESTRATOR_UPDATE_INSTALLATION_FAILURE" value="3003" version="1" level="Error" task="UpdateInstallation" opcode="Failure" channel="Operational" keywords="Update Error" message="$(string.event.3003.message)" />
+          <event symbol="WUORCHESTRATOR_UPDATE_ROLLBACK_START" value="3101" version="1" level="Warning" task="UpdateRollback" opcode="Start" channel="Operational" keywords="Update" message="$(string.event.3101.message)" />
+          <event symbol="WUORCHESTRATOR_UPDATE_ROLLBACK_SUCCESS" value="3102" version="1" level="Information" task="UpdateRollback" opcode="Success" channel="Operational" keywords="Update" message="$(string.event.3102.message)" />
+          <event symbol="WUORCHESTRATOR_UPDATE_ROLLBACK_FAILURE" value="3103" version="1" level="Error" task="UpdateRollback" opcode="Failure" channel="Operational" keywords="Update Error" message="$(string.event.3103.message)" />
+          <event symbol="WUORCHESTRATOR_RING_SWITCH" value="4001" version="1" level="Information" task="RingSwitch" opcode="Start" channel="Operational" keywords="Ring" message="$(string.event.4001.message)" />
+          <event symbol="WUORCHESTRATOR_ERROR_CRITICAL" value="5001" version="1" level="Critical" task="ErrorHandling" opcode="Start" channel="Admin" keywords="Error" message="$(string.event.5001.message)" />
+          <event symbol="WUORCHESTRATOR_PERFORMANCE_METRIC" value="6001" version="1" level="Information" task="UpdateInstallation" opcode="Start" channel="Analytic" keywords="Performance" message="$(string.event.6001.message)" />
+        </events>
+      </provider>
+    </events>
+  </instrumentation>
+  <localization>
+    <resources culture="en-US">
+      <stringTable>
+        <string id="event.1001.message" value="Windows Update Orchestrator service started successfully" />
+        <string id="event.1002.message" value="Windows Update Orchestrator service stopped" />
+        <string id="event.2001.message" value="Started downloading manifest: %1" />
+        <string id="event.2002.message" value="Successfully downloaded manifest: %1" />
+        <string id="event.2003.message" value="Failed to download manifest: %1. Error: %2" />
+        <string id="event.2101.message" value="Started validating manifest: %1" />
+        <string id="event.2102.message" value="Successfully validated manifest: %1" />
+        <string id="event.2103.message" value="Failed to validate manifest: %1. Error: %2" />
+        <string id="event.3001.message" value="Started installing update: %1" />
+        <string id="event.3002.message" value="Successfully installed update: %1" />
+        <string id="event.3003.message" value="Failed to install update: %1. Error: %2" />
+        <string id="event.3101.message" value="Started rolling back update: %1" />
+        <string id="event.3102.message" value="Successfully rolled back update: %1" />
+        <string id="event.3103.message" value="Failed to rollback update: %1. Error: %2" />
+        <string id="event.4001.message" value="Switched deployment ring from %1 to %2" />
+        <string id="event.5001.message" value="Critical error occurred: %1" />
+        <string id="event.6001.message" value="Performance metric - Operation: %1, Duration: %2ms, Memory: %3MB" />
+      </stringTable>
+    </resources>
+  </localization>
+</instrumentationManifest>

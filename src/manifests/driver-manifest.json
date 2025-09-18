@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "manifestId": "WU-DRIVER-2024-001",
+  "releaseDate": "2024-01-20T14:30:00Z",
+  "expirationDate": "2024-04-20T14:30:00Z",
+  "publisher": "Intel Corporation",
+  "signature": "MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwGggCSABIIB...",
+  "packages": [
+    {
+      "packageId": "INTEL-GRAPHICS-31.0.101.4575",
+      "version": "31.0.101.4575",
+      "type": "Driver",
+      "targetRings": ["Canary", "Dev"],
+      "prerequisites": {
+        "minOSVersion": "10.0.19041",
+        "hardwareRequirements": {
+          "requiredFeatures": ["SSE4.2", "IntelGPU"]
+        }
+      },
+      "files": [
+        {
+          "filename": "igdl64.dll",
+          "url": "https://downloadmirror.intel.com/12345678/igdl64_31.0.101.4575.dll",
+          "size": 34567890,
+          "sha256": "c3d4e5f6789012345678901234567890123456789012345678901234567890b1",
+          "compression": "none"
+        },
+        {
+          "filename": "igd10iumd64.dll",
+          "url": "https://downloadmirror.intel.com/12345678/igd10iumd64_31.0.101.4575.dll",
+          "size": 56789012,
+          "sha256": "d4e5f6789012345678901234567890123456789012345678901234567890c1b2",
+          "compression": "none"
+        }
+      ],
+      "installInstructions": {
+        "command": "pnputil.exe",
+        "arguments": "/add-driver {0} /install",
+        "rebootRequired": true,
+        "timeoutMinutes": 15,
+        "preInstallScript": "powershell -Command \"Get-WmiObject Win32_VideoController | Where-Object {$_.Name -like '*Intel*'} | ForEach-Object { Write-Host 'Found Intel GPU: ' $_.Name }\""
+      },
+      "rollbackInstructions": {
+        "command": "pnputil.exe",
+        "arguments": "/delete-driver oem123.inf /uninstall",
+        "timeoutMinutes": 10,
+        "backupRequired": true
+      },
+      "metadata": {
+        "title": "Intel Graphics Driver Update",
+        "description": "Latest Intel graphics driver with performance improvements",
+        "severity": "Optional",
+        "categories": ["Driver", "Graphics"],
+        "supportUrl": "https://www.intel.com/content/www/us/en/support/products/80939/graphics.html",
+        "releaseNotes": "This driver update includes performance optimizations and bug fixes for Intel integrated graphics."
+      }
+    }
+  ]
+}

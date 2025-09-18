@@ -1,0 +1,220 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Windows Update Manifest",
+  "description": "Schema for Windows Update Orchestrator manifests",
+  "type": "object",
+  "required": ["schemaVersion", "manifestId", "releaseDate", "packages"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "description": "Schema version",
+      "enum": ["1.0"]
+    },
+    "manifestId": {
+      "type": "string",
+      "description": "Unique identifier for this manifest",
+      "pattern": "^[A-Za-z0-9-]+$"
+    },
+    "releaseDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 release date"
+    },
+    "expirationDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 expiration date"
+    },
+    "publisher": {
+      "type": "string",
+      "description": "Publisher name"
+    },
+    "signature": {
+      "type": "string",
+      "description": "Base64 encoded signature"
+    },
+    "packages": {
+      "type": "array",
+      "description": "List of update packages",
+      "items": {
+        "$ref": "#/definitions/package"
+      }
+    }
+  },
+  "definitions": {
+    "package": {
+      "type": "object",
+      "required": ["packageId", "version", "type", "targetRings", "files"],
+      "properties": {
+        "packageId": {
+          "type": "string",
+          "description": "Unique package identifier"
+        },
+        "version": {
+          "type": "string",
+          "description": "Package version"
+        },
+        "type": {
+          "type": "string",
+          "description": "Package type",
+          "enum": ["SecurityUpdate", "FeatureUpdate", "QualityUpdate", "Driver", "Firmware"]
+        },
+        "targetRings": {
+          "type": "array",
+          "description": "Target deployment rings",
+          "items": {
+            "type": "string",
+            "enum": ["Canary", "Dev", "Beta", "Stable"]
+          }
+        },
+        "prerequisites": {
+          "$ref": "#/definitions/prerequisites"
+        },
+        "files": {
+          "type": "array",
+          "description": "Package files",
+          "items": {
+            "$ref": "#/definitions/file"
+          }
+        },
+        "installInstructions": {
+          "$ref": "#/definitions/installInstructions"
+        },
+        "rollbackInstructions": {
+          "$ref": "#/definitions/rollbackInstructions"
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Package metadata"
+        }
+      }
+    },
+    "prerequisites": {
+      "type": "object",
+      "properties": {
+        "minOSVersion": {
+          "type": "string",
+          "description": "Minimum OS version"
+        },
+        "maxOSVersion": {
+          "type": "string",
+          "description": "Maximum OS version"
+        },
+        "requiredUpdates": {
+          "type": "array",
+          "description": "Required updates",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludedUpdates": {
+          "type": "array",
+          "description": "Excluded updates",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hardwareRequirements": {
+          "type": "object",
+          "properties": {
+            "minMemoryGB": {
+              "type": "number"
+            },
+            "minDiskSpaceGB": {
+              "type": "number"
+            },
+            "requiredFeatures": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": ["filename", "url", "size", "sha256"],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "description": "File name"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Download URL"
+        },
+        "size": {
+          "type": "integer",
+          "description": "File size in bytes"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "SHA256 hash"
+        },
+        "signature": {
+          "type": "string",
+          "description": "File signature"
+        },
+        "compression": {
+          "type": "string",
+          "description": "Compression type",
+          "enum": ["none", "zip", "cab", "msu"]
+        }
+      }
+    },
+    "installInstructions": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Installation command"
+        },
+        "arguments": {
+          "type": "string",
+          "description": "Command arguments"
+        },
+        "rebootRequired": {
+          "type": "boolean",
+          "description": "Whether reboot is required"
+        },
+        "timeoutMinutes": {
+          "type": "integer",
+          "description": "Installation timeout in minutes"
+        },
+        "preInstallScript": {
+          "type": "string",
+          "description": "Pre-installation script"
+        },
+        "postInstallScript": {
+          "type": "string",
+          "description": "Post-installation script"
+        }
+      }
+    },
+    "rollbackInstructions": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Rollback command"
+        },
+        "arguments": {
+          "type": "string",
+          "description": "Command arguments"
+        },
+        "timeoutMinutes": {
+          "type": "integer",
+          "description": "Rollback timeout in minutes"
+        },
+        "backupRequired": {
+          "type": "boolean",
+          "description": "Whether backup is required before rollback"
+        }
+      }
+    }
+  }
+}
